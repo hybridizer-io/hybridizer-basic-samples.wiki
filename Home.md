@@ -1,5 +1,9 @@
 <img src ="http://www.altimesh.com/Content/Images/AltimeshWebLogo.png" alt = "Altimesh Logo" align="middle"/>
 
+<br/>
+<br/>
+<br/>
+
 **Hybridizer** is a productivity tool for software developers who want to enable accelerators for their calculations. 
 
 ## Examples
