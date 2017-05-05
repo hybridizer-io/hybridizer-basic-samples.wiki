@@ -27,6 +27,3 @@
 - Vendor Library Integration
   - [[Matrix Cusparse]]
 - Libraries
-
-
-
