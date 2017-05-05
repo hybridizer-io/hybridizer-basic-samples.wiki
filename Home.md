@@ -2,10 +2,25 @@
 
 ## Examples
 
+- Utils
 - Simple
-  - Hello World
-  - MandelBrot
-  - Printf
+  - [[Hello World]]
+  - [[MandelBrot]]
+  - [[Printf]]
+- Imaging
+  - [[Sobel]]
+- Maths
+  - [[Newton Fractal]]
+  - [[Naive Matrix]]
+  - [[Shared Matrix]]
+  - [[Sparse Matrix]]
+  - [[Conjugate Gradient]]
+- Finance
+  - [[BlackScholes]]
+  - [BlackScholes with Float 4](BlackScholesFloat4)
+- Vendor Library Integration
+  - Matrix Cusparse
+- Libraries
 
 
 
