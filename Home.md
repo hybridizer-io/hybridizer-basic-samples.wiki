@@ -2,7 +2,7 @@
 
 ## Examples
 
-- Utils
+- [[Utils]]
 - Simple
   - [[Hello World]]
   - [[MandelBrot]]
