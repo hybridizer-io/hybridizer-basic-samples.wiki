@@ -10,7 +10,12 @@ This class is a simple matrix class with one attribute: an 1D float Array and tw
 You can create an Matrix with your height and width or use the default constructor to have a 1024*1024 array.
 ```C#
     NaiveMatrix a = new NaiveMatrix();
-    NaiveMatrix b = new NaiveMatrix(256,256); //use a matrix 256*256
+    NaiveMatrix b = new NaiveMatrix(256,256); //use a matrix 5*5
+```
+The matrix can be filled with some random float that are between two values.(default is between 0 and 1)
+```C#
+    a.FillMatrix(); 
+    b.FillMatrix(1.0f,1.0f);
 ```
 
 ### Random Extension
