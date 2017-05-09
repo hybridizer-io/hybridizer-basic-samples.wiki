@@ -6,7 +6,7 @@ To use the class/methode from this project you'll need to add a reference from t
 
 ### Naive Matrix Class
 
-This class is a simple matrix class with one attribute : an 1D float Array and two properties : the height and the width of the matrix.
+This class is a simple matrix class with one attribute: an 1D float Array and two properties: the height and the width of the matrix.
 
 ### Random Extension
 
