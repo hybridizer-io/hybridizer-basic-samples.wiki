@@ -40,5 +40,14 @@ This class is an extension to the random class, we implement a random for float,
 ```
 
 ### Vector Operation
+This class regroup three basics operation between 1D float arrays, there are the addition, the substration and the multiplication between a float and an array.
+```C#
+    float[] a = new float[5] {1,2,3,4,5};
+    float[] b = new float[5] {10,20,30,40,50};
+    float[] add = VectorOperation.AddVector(a,b); // {11,22,33,44,55}
+    float[] sub = VectorOperation.SubstractVector(b,a); // {9,18,27,36,45}
+    float[] multiply = VectorOperation.Multiply(5,a); // {5,10,15,20,25}
+```
+
 
 ### Vector Reader
