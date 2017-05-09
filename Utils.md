@@ -19,7 +19,7 @@ The matrix can be filled with some random float that are between two values.(def
 ```
 
 ### Random Extension
-This class is an extension to the random class, we implement a random for float, float2 and float4 type . Ther is an default value, it's between 0 and 1.
+This class is an extension to the random class, we implement a random for float, float2 and float4 type . There is a default value that are between 0 and 1.
 ```C#
     Random a = new random(Guid.NewGuid().GetHashCode()); 
     float f1 = a.NextFloat();
