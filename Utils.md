@@ -51,3 +51,10 @@ This class regroup three basics operation between 1D arrays of float, there are 
 
 
 ### Vector Reader
+This class is used to create some 1D arrays of float and specialy from a mtx file like those which we can find [here](http://yifanhu.net/GALLERY/GRAPHS/search.html).
+
+```C#
+    float[] random = VectorReader.GetRandomVector(10); // array of 10 float with values between 0 and 1
+    float[] flat = VectorReader.GetFlatVector(10, 4); // {4,4,4,4,4,4,4,4,4,4}
+    float[] fromFile = VectorReader.ReadVectorFromFile("PathToMtxFile"); //generate the vector corresponding to the mtx file.
+```
