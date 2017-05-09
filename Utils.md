@@ -17,6 +17,17 @@ The matrix can be filled with some random float that are between two values (def
     a.FillMatrix(); 
     b.FillMatrix(1.0f,1.0f);
 ```
+You can WIte the matrix on the console.
+```C#
+    b.WriteMatrix();
+
+    /* the display will be the following:
+     * 1  1  1  1  1
+     * 1  1  1  1  1
+     * 1  1  1  1  1
+     * 1  1  1  1  1
+     * 1  1  1  1  1 */
+```
 
 ### Random Extension
 This class is an extension to the random class, we implement a random for float, float2 and float4 type . There is a default value that are between 0 and 1.
