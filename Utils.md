@@ -1,5 +1,5 @@
-This project is a utility project, which gathers the common class/method from different projects.  
-To use the class/methode from this project you'll need to add a reference from this project and this using directive : 
+This project is a utility project, which gathers commons classes/methods from different projects.  
+To use classes/methods for a project you'll need to add a reference from this project and this using directive : 
 ```C#
     using Hybridizer.Basic.Utilities
 ```
