@@ -1,6 +1,6 @@
-Hello world is a little program that add two vector with using the hybridizer.
+**Hello world** is a little program that add two vector with using the hybridizer.
 
-We have to create a method to execute the addition the method need the attribut "EntryPoint", which indicaes that the function will be called from host code and will be run on device code. However you can run this on host code too.
+We have to create a method to execute the addition the method need the attribut "EntryPoint", which indicates that the function will be called from host code and will be run on device code. You can run this on host code too.
 
 ```C#
     [EntryPoint("run")]
@@ -30,7 +30,7 @@ Then we initialize adotnet and acuda by same random numbers and b by other numbe
   }
 ```
 
-Once this is done, we create an instance of HybRunner object to wrap calls on GPU and a wrapper object to call GPU methods instead of C#
+Once this is done, we create an instance of HybRunner object to wrap calls on GPU and a wrapper object to call GPU methods instead of C#.
 
 ```C#
   HybRunner runner = HybRunner.Cuda("HelloWorld_CUDA.dll").SetDistrib(20,256); 
@@ -38,10 +38,28 @@ Once this is done, we create an instance of HybRunner object to wrap calls on GP
   dynamic wrapped = runner.Wrap(new Program());
 ```
 
-When we have the wrapper objet, we can call the method on the GPU with the wrapper
+When we have the wrapper objet, we can call the method on the GPU with it.
 
 ```C#
 wrapped.Run(N, acuda, b);
 
+```
+
+We have finished with the cuda part, now we need to run the host code, we just need to call the function normaly.
+
+```C#
+Run(N, adotnet, b);
+
+```
+
+Now we should have the two same vector (adotnet = acuda) even after the add with b, then we compare them and display "ERROR !" if they don't correspond.
+
+```C#
+  for (int k = 0; k < N; ++k)
+  {
+      if (acuda[k] != adotnet[k])
+          Console.Out.WriteLine("ERROR !");
+  }
+  Console.Out.WriteLine("DONE");
 ```
 
