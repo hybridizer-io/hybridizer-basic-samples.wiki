@@ -63,3 +63,4 @@ Now we should have the two same vector (adotnet = acuda) even after the add with
   Console.Out.WriteLine("DONE");
 ```
 
+<p align="right"> [[Home]] </p>
