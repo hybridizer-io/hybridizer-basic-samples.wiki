@@ -1,6 +1,7 @@
-**Hello world** is a little program that add two vector with using the hybridizer.
+To the Hybridizer, adding two vectors is our Hello World program. 
+Beyond the fact that it's our benchmark for bandwidth, it's one of the easiest ways to introduce Hybridizer's concepts.
 
-We have to create a method to execute the addition the method need the attribut "EntryPoint", which indicates that the function will be called from host code and will be run on device code. You can run this on host code too.
+The first concept to introduce is the "EntryPoint" attribute, which indicates that the function will be processed to generate a CUDA kernel:
 
 ```C#
   [EntryPoint("run")]
@@ -10,7 +11,10 @@ We have to create a method to execute the addition the method need the attribut 
   }
 ```
 
-Firstly, we need to create three vector with the same size (the dotnet one(adotnet), the cuda one(acuda) and the one we use to add(b)), in this example we use a very big vectors of 67108864 (1024 * 1024 * 64) elements.
+The parallelism is here expressed using the Parallel.For .Net construct, which will be mapped to a traditional CUDA grid in the generated code.
+
+
+First we create three vectors of same size (adotnet acuda and b). In this example we use vectors big enough to not fit in CPU cache (1024 * 1024 * 64 elements).
 
 ```C#
   int N = 1024 * 1024 * 64;
