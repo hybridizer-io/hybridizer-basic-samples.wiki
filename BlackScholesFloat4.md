@@ -1,1 +1,1 @@
-.
+<p align="right"> [[Home]]</p>
