@@ -1,5 +1,6 @@
 This sample is how to write something on the console.  
-The Hybridizer allow the use of `Console.Out.Write()` to write someting on the console, the code will generate a `printf()` in device code. The display is the thread id and the block id with the indice of the array the thread use. 
+
+The Hybridizer allow the use of `Console.Out.Write()` to write someting on the console, the code will generate a `printf()` in device code. This displays the thread id and the block id with the indice of the array the thread use. 
 
 ```C#
   [EntryPoint("run")]
@@ -11,7 +12,7 @@ The Hybridizer allow the use of `Console.Out.Write()` to write someting on the c
       };
   }
 ```
-We use an array of 13 elements to display on the console, 
+We use an array of 13 elements to display on the console and like in the hello world sample we have an Hybrunner object and a wrapper object to run the program on the device.
 ```C#
   int[] a = { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13 };
 
