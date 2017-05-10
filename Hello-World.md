@@ -1,4 +1,4 @@
-To the Hybridizer, adding two vectors is our Hello World program. 
+Adding two vectors is our Hello World program. 
 Beyond the fact that it's our benchmark for bandwidth, it's one of the easiest ways to introduce Hybridizer's concepts.
 
 The first concept to introduce is the "EntryPoint" attribute, which indicates that the function will be processed to generate a CUDA kernel:
