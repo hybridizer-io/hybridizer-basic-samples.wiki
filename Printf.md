@@ -38,3 +38,5 @@ Then we will have the following display on the console at the end of the program
  *hello th = 2 bk = 2 a[i] = 11
  *hello th = 3 bk = 2 a[i] = 12*/
 ```
+
+<p align="right"> [[Home]]</p>
