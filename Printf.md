@@ -1,6 +1,6 @@
 This sample is how to write something on the console.  
 
-The Hybridizer allow the use of `Console.Out.Write()` to write someting on the console, the code will generate a `printf()` in device code. This displays the thread id and the block id with the indice of the array the thread use. 
+The Hybridizer allow the use of `Console.Out.Write()` to write someting on the console, the code will generate a `printf()` in device code. It displays the thread id and the block id with the indice of the array the thread use. 
 
 ```C#
   [EntryPoint("run")]
