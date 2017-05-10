@@ -3,11 +3,11 @@
 We have to create a method to execute the addition the method need the attribut "EntryPoint", which indicates that the function will be called from host code and will be run on device code. You can run this on host code too.
 
 ```C#
-    [EntryPoint("run")]
-    public static void Run(int N, double[] a, double[] b)
-    {
-        Parallel.For(0, N, i => { a[i] += b[i]; })
-    }
+  [EntryPoint("run")]
+  public static void Run(int N, double[] a, double[] b)
+  {
+      Parallel.For(0, N, i => { a[i] += b[i]; })
+  }
 ```
 
 Firstly, we need to create three vector with the same size (the dotnet one(adotnet), the cuda one(acuda) and the one we use to add(b)), in this example we use a very big vectors of 67108864 (1024 * 1024 * 64) elements.
