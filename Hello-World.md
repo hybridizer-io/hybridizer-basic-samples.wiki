@@ -30,7 +30,7 @@ Then we initialize adotnet and acuda by same random numbers and b by other numbe
   }
 ```
 
-Once this is done, we create an instance of HybRunner object to wrap calls on GPU and a wrapper object to call GPU methods instead of C#.
+Once this is done, we create an instance of HybRunner object to wrap calls on GPU and a wrapper object to call GPU methods instead of C#. To use this syntax you need to hybridize your project and use the dll created (it's "ProjectName_CUDA.dll"), with the `SetDistrib()` function you can choose how many thread and block you want to use, here we use 20 blocks of 256 thread each.
 
 ```C#
   HybRunner runner = HybRunner.Cuda("HelloWorld_CUDA.dll").SetDistrib(20,256); 
