@@ -62,4 +62,4 @@ This class is used to create some 1D arrays of float and specialy from a mtx fil
 
 <p> </p>  
 
-<table ><tr><td width="230px"></td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Hello world]]</td></tr></table>
+<table ><tr><td width="230px"></td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Hello World]]</td></tr></table>
