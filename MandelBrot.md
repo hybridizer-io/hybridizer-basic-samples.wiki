@@ -9,10 +9,23 @@ To begin, we compute the mandelbrot on a grid who got to [-2.0, 2.0] in the x-ab
   const float size = 4.0f; // size of axes.
   const float h = size / (float)N; // multiplicative constant to set a pixel on the grid
 ```
+In the main function, we create two 1D vector who represents the image, one for cuda and one for C#, 
+
+```C#
+  int[] light_net = new int[N * N];
+  int[] light_cuda = new int[N * N];
+```
+
+
+we create a static wrapper object to use it in every function without pass it throught the parameters
 
 ```C#
   private static dynamic wrapper;
+```
 
+This function is used to choose if we want to run the code on the device or on the host, thanks to the boolean "accelerate".
+
+```C#
   public static void ComputeImage(int[] light, bool accelerate = true)
   {
       if (accelerate)
