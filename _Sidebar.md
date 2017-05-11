@@ -10,6 +10,6 @@
 * [[Sparse Matrix]]
 * [[Conjugate Gradient]]
 * [[BlackScholes]]
-* [BlackScholes with Float 4](BlackScholesFloat4)
+* [BlackScholes with float4](BlackScholesFloat4)
 * [[Matrix Cusparse]]
 * [[Libraries]]
