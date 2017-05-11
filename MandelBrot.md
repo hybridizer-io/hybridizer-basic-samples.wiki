@@ -9,19 +9,38 @@ To begin, we compute the mandelbrot on a grid who got to [-2.0, 2.0] in the x-ab
   const float size = 4.0f; // size of axes.
   const float h = size / (float)N; // multiplicative constant to set a pixel on the grid
 ```
+We also create a static wrapper object to use it in every function without pass it throught the parameters.
+
+```C#
+  private static dynamic wrapper;
+```
+
 In the main function, we create two 1D vector who represents the image, one for cuda and one for C#, 
 
 ```C#
   int[] light_net = new int[N * N];
   int[] light_cuda = new int[N * N];
 ```
-
-
-we create a static wrapper object to use it in every function without pass it throught the parameters
+After we begin with the compute of the C# image and with a stopwatch we time how long the compute take to display the pixel/s it computes.(we'redoing the compute 20 time because it's fast and we have no precision without it).
 
 ```C#
-  private static dynamic wrapper;
+  #region c#
+  Stopwatch watch = new Stopwatch();
+  watch.Start();
+  for (int i = 0; i < redo; ++i)
+  {
+      ComputeImage(light_net, false);
+  }
+  watch.Stop();
+  double firstWatchResult = 1.0E-6 * ((double)(N * N) * (double)redo / (1.0E-3 * watch.ElapsedMilliseconds));         
+  #endregion c#
 ```
+**Then we do the same with the cuda without forget to create and initialize the hybrunner object and the wrapper object.**
+
+```C#
+  HybRunner runner = HybRunner.Cuda("Mandelbrot_CUDA.dll").SetDistrib(N, 256);
+  wrapper = runner.Wrap(new Program());
+``` 
 
 This function is used to choose if we want to run the code on the device or on the host, thanks to the boolean "accelerate".
 
@@ -84,6 +103,34 @@ The `IterCount()` function is used to compute the number of iteration of the con
 
       return result;
   }
+```
+After all the compute we nedd to save the image,
+
+```C#
+  #region save to image
+  Color[] colors = new Color[maxiter + 1];
+  Random rand = new Random(42);
+
+  for (int k = 0; k < maxiter; ++k)
+  {
+      colors[k] = Color.FromArgb(rand.Next(256), rand.Next(256), rand.Next(256));
+  }
+  colors[maxiter] = Color.Black;
+
+  Bitmap image = new Bitmap(N, N);
+  for (int i = 0; i < N; ++i)
+  {
+      for (int j = 0; j < N; ++j)
+      {
+          int index = i * N + j;
+          image.SetPixel(i, j, colors[light_cuda[index]]);
+      }
+  }
+
+  image.Save("mandelbrot.png", System.Drawing.Imaging.ImageFormat.Png);
+  #endregion
+
+  Process.Start("mandelbrot.png");
 ```
 
 **The result is the following:**
