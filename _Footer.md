@@ -1,1 +1,1 @@
-<a href="http://www.altimesh.com/">Altimesh</a>
+<a href="http://www.altimesh.com/">©Altimesh 2017</a>
