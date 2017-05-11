@@ -11,6 +11,70 @@ To begin, we compute the mandelbrot on a grid who got to [-2.0, 2.0] in the x-ab
 ```
 
 
+
+```C#
+  private static dynamic wrapper;
+
+  public static void ComputeImage(int[] light, bool accelerate = true)
+  {
+      if (accelerate)
+      {
+          wrapper.Run(light, 0, N);
+      }
+      else
+      {
+          Parallel.For(0, N, (line) =>
+          {
+              Run(light, line, line + 1);
+          });
+      }
+  }
+```
+
+Run is used to process each pixel of the image, we use a double loop to compute each pixel.  
+`blockIdx.x` is the indice of the thread block, we increment this by the number of blocks (`gridDim.x`).  
+`threadIdx.x` is the indice of the thread in the block, we increment this by the number of thread in a block(`blockDim.x`).  
+Now each pixel will be compute by a different thread.
+
+```C#
+  [EntryPoint("run")]
+  public static void Run(int[] light, int lineFrom, int lineTo)
+  {
+      for (int line = blockIdx.x + lineFrom; line < lineTo; line += gridDim.x)
+      {
+          for (int j = threadIdx.x; j < N; j += blockDim.x)
+          {
+              float x = fromX + line * h;
+              float y = fromY + j * h;
+              light[line * N + j] = IterCount(x, y);
+           }
+      }
+  }
+```
+
+The `IterCount()` function is used to compute the number of iteration of the converge for one pixel. This function need the attribute "Kernel" to be compute on the device.
+```C#
+  [Kernel]
+  public static int IterCount(float cx, float cy)
+  {
+      int result = 0;
+      float x = 0.0f;
+      float y = 0.0f;
+      float xx = 0.0f, yy = 0.0f;
+      while (xx + yy <= 4.0f && result < maxiter)
+      {
+          xx = x * x;
+          yy = y * y;
+          float xtmp = xx - yy + cx;
+          y = 2.0f * x * y + cy;
+          x = xtmp;
+          result++;
+      }
+
+      return result;
+  }
+```
+
 **The result is the following:**
 
 <img src="https://img15.hostingpics.net/pics/461243mandelbrot.png">
