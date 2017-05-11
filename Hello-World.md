@@ -67,4 +67,7 @@ Now we should have the two same vector (adotnet = acuda) even after the add with
   Console.Out.WriteLine("DONE");
 ```
 
-<p align="right"> [[Home]] </p>
+
+<p> </p>  
+
+<table ><tr><td width="225px">[[Utils]]</td><td width="225px" align="center">[[Home]]</td><td width="225px" align="right">[[MandelBrot]]</td></tr></table>
