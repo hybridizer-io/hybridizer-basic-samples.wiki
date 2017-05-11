@@ -39,4 +39,6 @@ Then we will have the following display on the console at the end of the program
  *hello th = 3 bk = 2 a[i] = 12*/
 ```
 
-<p align="right"> [[Home]]</p>
+<p> </p>  
+
+<table ><tr><td width="230px">[[MandelBrot]]</td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Sobel]]</td></tr></table>
