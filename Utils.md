@@ -59,4 +59,7 @@ This class is used to create some 1D arrays of float and specialy from a mtx fil
   float[] fromFile = VectorReader.ReadVectorFromFile("PathToMtxFile"); //generate the vector corresponding to the mtx file.
 ```
 
-<p align="right"> [[Home]]</p>
+
+<p> </p>  
+
+<table ><tr><td width="230px"></td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Hello world]]</td></tr></table>
