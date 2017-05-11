@@ -79,5 +79,5 @@ The `IterCount()` function is used to compute the number of iteration of the con
 
 <p> </p>  
 
-<table ><tr><td width="225px">[[Hello world]]</td><td width="225px" align="center">[[Home]]</td><td width="225px" align="right">[[Printf]]</td></tr></table>
+<table ><tr><td width="230px">[[Hello world]]</td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Printf]]</td></tr></table>
 
