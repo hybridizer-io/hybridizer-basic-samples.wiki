@@ -10,8 +10,6 @@ To begin, we compute the mandelbrot on a grid who got to [-2.0, 2.0] in the x-ab
   const float h = size / (float)N; // multiplicative constant to set a pixel on the grid
 ```
 
-
-
 ```C#
   private static dynamic wrapper;
 
@@ -78,5 +76,6 @@ The `IterCount()` function is used to compute the number of iteration of the con
 **The result is the following:**
 
 <img src="https://img15.hostingpics.net/pics/461243mandelbrot.png">
+<p> </p>
+<table ><tr><td width="210px">[[Hello world]]</td><td width="210px">[[Home]]</td><td width="210px">[[Printf]]</td></tr></table>
 
-<p align="right"> [[Home]]</p>
