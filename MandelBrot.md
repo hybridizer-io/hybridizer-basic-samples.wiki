@@ -33,7 +33,7 @@ To begin, we compute the mandelbrot on a grid who got to [-2.0, 2.0] in the x-ab
 
 Run is used to process each pixel of the image, we use a double loop to compute each pixel.  
 `blockIdx.x` is the indice of the thread block, we increment this by the number of blocks (`gridDim.x`).  
-`threadIdx.x` is the indice of the thread in the block, we increment this by the number of thread in a block(`blockDim.x`).  
+`threadIdx.x` is the indice of the thread in the block, we increment this by the number of thread in a block (`blockDim.x`).  
 Now each pixel will be compute by a different thread.
 
 ```C#
