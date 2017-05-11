@@ -23,7 +23,7 @@
   - [[Conjugate Gradient]]
 - Finance
   - [[BlackScholes]]
-  - [BlackScholes with Float 4](BlackScholesFloat4)
+  - [BlackScholes with float4](BlackScholesFloat4)
 - Vendor Library Integration
   - [[Matrix Cusparse]]
 - [[Libraries]]
