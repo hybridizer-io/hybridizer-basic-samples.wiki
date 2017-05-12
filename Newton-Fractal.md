@@ -1,6 +1,6 @@
 The Newton fractal is a boundary set in the complex plane which is characterized by Newton's method applied to a fixed polynomial or transcendental function.
 
-To begin, we compute the Mandelbrot on a grid who got to [-2.0, 2.0] in the x-axis and [-2.0, 2.0] in the y-axis, we use some constant to compute this easier.
+To begin, we compute the Newton Fractal on a grid who got to [-1.5, 1.5] in the x-axis and [-1.5, 1.5] in the y-axis, we use some constant to compute this easier.
 
 ```C#
   const int maxiter = 1024; //nb max of iteration 
@@ -11,7 +11,11 @@ To begin, we compute the Mandelbrot on a grid who got to [-2.0, 2.0] in the x-ax
   const float h = size / (float)N; // multiplicative constant to set a pixel on the grid
   const float tol = 0.0000001f; //tolerance between the result and the exact value
 ```
+We also create a static wrapper object to use it in every function without passing it through the parameters.
 
+```C#
+  private static dynamic wrapper;
+```
 
 
 **The result is the following (darker the color is, faster it converge) :**  
