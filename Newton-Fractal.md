@@ -17,6 +17,76 @@ We also create a static wrapper object to use it in every function without passi
   private static dynamic wrapper;
 ```
 
+```C#
+public static void ComputeImage(int2[] results, bool accelerate = true)
+        {
+            if (accelerate)
+            {
+                wrapper.Run(results, 0, N);
+            }
+            else
+            {
+                Parallel.For(0, N, (line) =>
+                {
+                    Run(results, line, line + 1);
+                });
+            }
+}
+```
+
+```C#
+[EntryPoint("run")]
+        public static void Run(int2[] results, int lineFrom, int lineTo)
+        {
+            for (int i = lineFrom + threadIdx.y + blockIdx.y * blockDim.y; i < lineTo; i += blockDim.y * gridDim.y)
+            {
+                for (int j = threadIdx.x + blockIdx.x * blockDim.x; j < N; j += blockDim.x * gridDim.x)
+                 {
+                    float x = fromX + i * h;
+                    float y = fromY + j * h;
+                    IterCount(ref results[i * N + j], x, y);
+                }
+            }
+}
+```
+
+```C#
+  IterCount
+```
+
+```C#
+  [Kernel]
+  public static int RootFind(float x, float y)
+  {
+      if(fabsf(x - 1.0f) < tol && fabsf(y) < tol)
+      {
+          return 1;
+      }
+      else if (fabsf(x + 0.5f) < tol && fabsf(y - sqrtRoot) < tol)
+      {
+          return 2;
+      }
+      else if (fabsf(x + 0.5f) < tol && fabsf(y + sqrtRoot) < tol)
+      {
+          return 3;
+      }
+      return 0;
+  }
+```
+
+```C#
+  [MethodImpl(MethodImplOptions.AggressiveInlining), IntrinsicFunction("fabsf")]
+  private static float fabsf(float a)
+  {
+      return (float)Math.Abs(a);
+  }
+
+  [MethodImpl(MethodImplOptions.AggressiveInlining), IntrinsicFunction("sqrtf")]
+  private static float sqrtf(float a)
+  {
+      return (float)Math.Sqrt(a);
+  }
+```
 
 **The result is the following (darker the color is, faster it converge) :**  
 <img alt="newton fractal" src ="https://img4.hostingpics.net/pics/274810newton.png" align="middle">
