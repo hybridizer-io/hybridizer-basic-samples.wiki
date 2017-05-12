@@ -1,4 +1,4 @@
-The Newton fractal is a boundary set in the complex plane which is characterized by Newton's method applied to a fixed polynomial or transcendental function.
+The Newton fractal is a boundary set in the complex plane which is characterized by Newton's method applied to a fixed polynomial or transcendental function. We iterate this until we find a result or until we reach the "maxiter" : Z<sub>n+1</sub> = (2 Z<sub>n</sub><sup>3</sup> + 1) / 3 Z<sub>n</sub><sup>2<sup>
 
 To begin, we compute the Newton Fractal on a grid who got to [-1.5, 1.5] in the x-axis and [-1.5, 1.5] in the y-axis, we use some constant to compute this easier.
 
