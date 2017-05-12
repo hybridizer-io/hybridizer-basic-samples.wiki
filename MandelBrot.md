@@ -1,6 +1,6 @@
-**The Mandelbrot set** is a set of complex numbers for which the function f(z) = z<sup>2</sup> + c does not diverge when iterated from z = 0.
+**The Mandelbrot set** is a set of complex numbers for which the function f(z) = z<sup>2</sup> + c doesn't diverge when iterated from z = 0.
 
-To begin, we compute the mandelbrot on a grid who got to [-2.0, 2.0] in the x-absis and [-2.0, 2.0] in the y-absis, we use some constant to compute this easier.
+To begin, we compute the Mandelbrot on a grid who got to [-2.0, 2.0] in the x-axis and [-2.0, 2.0] in the y-axis, we use some constant to compute this easier.
 ```C#
   const int maxiter = 256; //nb max of iteration 
   const int N = 1024; // nb pixel of a image side
@@ -9,19 +9,19 @@ To begin, we compute the mandelbrot on a grid who got to [-2.0, 2.0] in the x-ab
   const float size = 4.0f; // size of axes.
   const float h = size / (float)N; // multiplicative constant to set a pixel on the grid
 ```
-We also create a static wrapper object to use it in every function without pass it throught the parameters.
+We also create a static wrapper object to use it in every function without passing it through the parameters.
 
 ```C#
   private static dynamic wrapper;
 ```
 
-In the main function, we create two 1D vector who represents the image, one for cuda and one for C#, 
+In the main function, we create two 1D vectors who represent the image, one for cuda and one for C#.
 
 ```C#
   int[] light_net = new int[N * N];
   int[] light_cuda = new int[N * N];
 ```
-After we begin with the compute of the C# image and with a stopwatch we time how long the compute take to display the pixel/s it computes.(we'redoing the compute 20 time because it's fast and we have no precision without it).
+After we begin with the compute of the C# image and with a stopwatch we time how long the compute take to display the pixel/s it computes.(we're doing the compute 20 times because it's fast and we have no precision without it).
 
 ```C#
   #region c#
@@ -35,7 +35,7 @@ After we begin with the compute of the C# image and with a stopwatch we time how
   double firstWatchResult = 1.0E-6 * ((double)(N * N) * (double)redo / (1.0E-3 * watch.ElapsedMilliseconds));         
   #endregion c#
 ```
-**Then we do the same with the cuda without forget to create and initialize the hybrunner object and the wrapper object.**
+**Then we do the same with the cuda without forgetting to create and initialize the hybrunner object and the wrapper object.**
 
 ```C#
   HybRunner runner = HybRunner.Cuda("Mandelbrot_CUDA.dll").SetDistrib(N, 256);
@@ -63,8 +63,8 @@ This function is used to choose if we want to run the code on the device or on t
 
 Run is used to process each pixel of the image, we use a double loop to compute each pixel.  
 `blockIdx.x` is the indice of the thread block, we increment this by the number of blocks (`gridDim.x`).  
-`threadIdx.x` is the indice of the thread in the block, we increment this by the number of thread in a block (`blockDim.x`).  
-Now each pixel will be compute by a different thread.
+`threadIdx.x` is the indice of the thread in the block, we increment this by the number of threads in a block (`blockDim.x`).  
+Now each pixel will be computed by a different thread.
 
 ```C#
   [EntryPoint("run")]
@@ -104,7 +104,7 @@ The `IterCount()` function is used to compute the number of iteration of the con
       return result;
   }
 ```
-After all the compute we nedd to save the image,
+After all the compute we need to save the image, each different number of iteration have a different color and when the valaue is maxiter, the color is black because it diverge.
 
 ```C#
   #region save to image
