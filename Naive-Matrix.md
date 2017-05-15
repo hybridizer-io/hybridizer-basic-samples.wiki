@@ -79,6 +79,14 @@ The `ComputeRowsOfCompute` function do the multiplication between two matrices a
       }
   }
 ```
+Finally, the two matrix should have the same numbers, then if it's not the case, it display error otherwise it displays done.
+
+```C#
+  if (!res_net.Equals(res_cuda))
+      Console.Out.WriteLine("ERROR !");
+
+  Console.Out.WriteLine("DONE");
+```
 
 <p> </p>  
 
