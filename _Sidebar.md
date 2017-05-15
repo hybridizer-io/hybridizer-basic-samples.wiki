@@ -1,15 +1,19 @@
-* [[Home]]
-* [[Utils]]
-* [[Hello World]]
-* [[MandelBrot]]
-* [[Printf]]
-* [[Sobel]]
-* [[Newton Fractal]]
-* [[Naive Matrix]]
-* [[Shared Matrix]]
-* [[Sparse Matrix]]
-* [[Conjugate Gradient]]
-* [[BlackScholes]]
-* [BlackScholes with float4](BlackScholesFloat4)
-* [[Matrix Cusparse]]
-* [[Libraries]]
+- [[Utils]]
+- Simple
+  - [[Hello World]]
+  - [[MandelBrot]]
+  - [[Printf]]
+- Imaging
+  - [[Sobel]]
+- Maths
+  - [[Newton Fractal]]
+  - [[Naive Matrix]]
+  - [[Shared Matrix]]
+  - [[Sparse Matrix]]
+  - [[Conjugate Gradient]]
+- Finance
+  - [[BlackScholes]]
+  - [BlackScholes with float4](BlackScholesFloat4)
+- Vendor Library Integration
+  - [[Matrix Cusparse]]
+- [[Libraries]]
