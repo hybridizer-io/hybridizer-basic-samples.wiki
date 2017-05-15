@@ -1,4 +1,4 @@
-The Newton fractal is a boundary set in the complex plane which is characterized by Newton's method applied to a fixed polynomial or transcendental function. We iterate this until we find a result or until we reach the "maxiter" : Z<sub>n+1</sub> = (2 Z<sub>n</sub><sup>3</sup> + 1) / 3 Z<sub>n</sub><sup>2<sup>
+The Newton fractal is a boundary set in the complex plane which is characterized by Newton's method applied to a fixed polynomial or transcendental function. We iterate this until we find a result or until we reach the "maxiter" : Z<sub>n+1</sub> = (2 Z<sub>n</sub><sup>3</sup> + 1) / 3 Z<sub>n</sub><sup>2<sup>  
 
 To begin, we compute the Newton Fractal on a grid that go to [-1.5, 1.5] in the x-axis and [-1.5, 1.5] in the y-axis, we use some constant to compute this easier.
 
@@ -55,6 +55,9 @@ This function is used to choose if we want to run the code on the device or on t
   }
 ```
 
+The `Run` function use a double look which the first uses the x index for the thread, block and grid, whereas the second uses the y index. it's why we set some values on the `SetDistrib` function previously. Now we compute the Itercount function for each element in the array (each pixel then).
+
+
 ```C#
   [EntryPoint("run")]
   public static void Run(int2[] results, int lineFrom, int lineTo)
@@ -70,11 +73,10 @@ This function is used to choose if we want to run the code on the device or on t
        }
   }
 ```
+The `Itercount` function is used to compute the polynomial with the pixel coordonate, then we can find the root of the pixel and the number of iteration we need to find this. We call the `Rootfind` function after each compute of the polynomial.
 
-```C#
-  IterCount
-```
-the RootFind() function will return which root we find with the compute but if we don't find a root it return 0. The polynomial we use have only three final root.
+
+the `RootFind` function will return which root we find with the compute but if we don't find a root it return 0. The polynomial we use have only three final root.
 
 ```C#
   [Kernel]
