@@ -104,7 +104,7 @@ The `IterCount()` function is used to compute the number of iteration of the con
       return result;
   }
 ```
-After all the compute we need to save the image, each different number of iteration have a different color and when the valaue is maxiter, the color is black because it diverge.
+After all the compute we need to save the image, each different number of iteration have a different color and when the value is maxiter, the color is black because it diverge.
 
 ```C#
   #region save to image
