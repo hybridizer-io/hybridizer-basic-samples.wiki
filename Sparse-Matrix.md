@@ -15,9 +15,13 @@ This class have two method:
 
 ### Sparse Matrix Reader
 
+This file regroup the method to create a sparse matrix from a .mtx file and it can only create a general, symmetric or skew-symmetric matrix. You can download some .mtx files [here](http://yifanhu.net/GALLERY/GRAPHS/search.html).  
 
+the important function is `ReadMatrixFromFile(string filePath)` which return a dictionary<uint, float> array that can be used to create a sparse matrix.
 
 ### Program
+
+
 
 <p> </p>  
 
