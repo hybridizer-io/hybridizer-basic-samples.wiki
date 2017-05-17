@@ -1,5 +1,5 @@
 This project is separate in three files, the Sparse Matrix class, the Sparse Matrix reader and the program.
-This project is used for multiply a sparse matrix by a vector.
+This project is used for multiply a sparse matrix by a vector. We use [Vector Reader](https://github.com/altimesh/hybridizer-basic-samples/wiki/Utils#vector-reader) to create some vector.
 
 ### Sparse Matrix class
 
