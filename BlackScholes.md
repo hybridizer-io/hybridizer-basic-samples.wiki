@@ -1,11 +1,15 @@
+Then **Black-Scholes** model is a mathematical model of a financial market containing derivative investment instruments. From the model, one can deduce the Black–Scholes formula, which gives a theoretical estimate of the price of European-style options.
+
 ```C#
   const int OPT_N = 4000000; // number of options
   const int NUM_ITERATIONS = 256; // number of time we launch the function
 
-  const int OPT_SZ = OPT_N * sizeof(float); size of the option in bytes.
+  const int OPT_SZ = OPT_N * sizeof(float); //size of the option in bytes.
   const float RISKFREE = 0.02f;
   const float VOLATILITY = 0.30f;
 ```
+
+We create few arrays to store the datas on each different option.
 
 ```C#
   float[] callResult_net = new float[OPT_N];
@@ -18,22 +22,31 @@
   float[] putResult_cuda = new float[OPT_N];
 ```
 
+We initialize the arrays, callResult is filled only with 0.0f, putResult with -1.0f, stockPrice with random between 5.0f and 30.0f, optionStrike with random between 1.0f and 100.0f, optionYears with random between 0.25f and 10.0f
+
 ```C#
   Random rand = new Random(Guid.NewGuid().GetHashCode());
   for (int i = 0; i < OPT_N; ++i)
   {
+      callResult_cuda[i] = 0.0f;
       callResult_net[i] = 0.0f;
       putResult_net[i] = -1.0f;
+      putResult_cuda[i] = -1.0f;
+
       stockPrice_net[i] = (float)rand.NextDouble() * 25.0f + 5.0f;
       optionStrike_net[i] = (float)rand.NextDouble() * 99.0f + 1.0f;
       optionYears_net[i] = (float)rand.NextDouble() * 9.75f + 0.25f;
   }
 ```
 
+Like the first examples, create and initialize a Hybrunner and a wrapper object to compute the code on the device.
+
 ```C#
   HybRunner runner = HybRunner.Cuda("BlackScholes_CUDA.dll").SetDistrib(20, 256);
   dynamic wrapper = runner.Wrap(new Program());
 ```
+
+Then we can call the function that get the EntryPoint attribute.
 
 ```C#
   wrapper.BlackScholes(callResult_cuda,
@@ -54,6 +67,8 @@
                    opt + 1);
   });
 ```
+
+
 
 ```C#
   [EntryPoint]
@@ -84,6 +99,8 @@
   }
 ```
 
+
+
 ```C#
   [MethodImpl(MethodImplOptions.AggressiveInlining), IntrinsicFunction("fabsf")]
   public static float fabsf(float f)
@@ -110,6 +127,8 @@
   }
 ```
 
+
+
 ```C#
   [Kernel]
   static float CND(float f)
@@ -131,6 +150,8 @@
       return cnd;
 }
 ```
+
+
 
 ```C#
   float maxCallError = 0.0F;
