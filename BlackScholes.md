@@ -99,7 +99,7 @@ Then we can call the function that get the EntryPoint attribute.
   }
 ```
 
-
+Here we have many function which are created to use devices function.
 
 ```C#
   [MethodImpl(MethodImplOptions.AggressiveInlining), IntrinsicFunction("fabsf")]
@@ -127,7 +127,7 @@ Then we can call the function that get the EntryPoint attribute.
   }
 ```
 
-
+The cumulative normal distribution function
 
 ```C#
   [Kernel]
