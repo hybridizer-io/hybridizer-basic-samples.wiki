@@ -1,3 +1,5 @@
+This sample do exactly the same compute than the previous but it uses float4 instead of float.
+
 
 <p> </p>  
 
