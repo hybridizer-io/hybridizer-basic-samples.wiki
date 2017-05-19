@@ -1,4 +1,6 @@
 This sample do exactly the same compute than the previous but it uses float4 instead of float.
+The only thing is a thread works now on 4 option instead of one.
+
 
 
 <p> </p>  
