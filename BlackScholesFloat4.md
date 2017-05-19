@@ -10,8 +10,8 @@ The only thing is a thread works now on 4 option instead of one. The using of fl
 We can see this fact when we analyze the bandwith, we have an improvement with float4
 
 
-<table style="border : none;"><tr><td width="345px" align="center"><strong>Black Scholes float4 :</strong>  </td>
-                                  <td width="345px" align="center"><strong>Black Scholes float :</strong></td></tr>
+<table style="border : none;"><tr><td width="345px" align="center"><strong>Black Scholes float4 </strong>  </td>
+                                  <td width="345px" align="center"><strong>Black Scholes float </strong></td></tr>
                               <tr><td align="center"><img alt="float4 bandwith" src="https://img4.hostingpics.net/pics/142741Blackscholesbandwith128.jpg"></td>
                                   <td align="center"><img alt="float4 bandwith" src="https://img4.hostingpics.net/pics/754056Blackscholesbandwith32.jpg"></td></tr></table>  
 
