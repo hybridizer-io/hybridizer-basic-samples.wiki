@@ -68,7 +68,7 @@ Then we can call the function that get the EntryPoint attribute.
   });
 ```
 
-
+Now it's the `BlackScholes` function which gbet the EntryPoint attribute, it allow the compute of the blackScholes on the device and the host.
 
 ```C#
   [EntryPoint]
