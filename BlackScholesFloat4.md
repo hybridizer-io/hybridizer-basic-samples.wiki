@@ -17,9 +17,21 @@ We can see this fact when we analyze the bandwidth, we have an improvement with 
 
 With float I have on my device a bandwidth of 27.24 Gb/s and with float4 I have a bandwidth of 28.33 Gb/s, it's an improvment of 3.67% and we are very near the max capability of the device (approximately 94%).
 
+You'll need just some minor changes to use float4 instead of float. Now where you use a float array you'll need to compute the x, y ,z ,w attribute of each element like the following example.  
 
+**Before** 
+```C#
+  float K = 1.0f / (1.0f + 0.2316419f * fabsf(f));
+```
 
-
+**After**
+```C#
+  float4 K;
+  K.x =  __fdividef(1.0F, 1.0f + 0.2316419f * fabsf(f.x));
+  K.y =  __fdividef(1.0F, 1.0f + 0.2316419f * fabsf(f.y));
+  K.z =  __fdividef(1.0F, 1.0f + 0.2316419f * fabsf(f.z));
+  K.w = __fdividef(1.0F, 1.0f + 0.2316419f * fabsf(f.w));
+```
 
 <p> </p>  
 
