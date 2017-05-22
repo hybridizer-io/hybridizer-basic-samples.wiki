@@ -151,7 +151,7 @@ The cumulative normal distribution function
 }
 ```
 
-
+Finally, we search the max and the average compute error between the host code and the device code. 
 
 ```C#
   float maxCallError = 0.0F;
