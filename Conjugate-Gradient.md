@@ -22,10 +22,9 @@ In this sample we test on a laplacian matrix with a size of 5, thanks to that we
       Console.WriteLine(X[i]);
   }
 ```
+`ConjugateGradient` is an iterative function which try to find a numerical solution of particular system of linear equation.
 
-```C#
 
-```
 
 <p> </p>  
 
