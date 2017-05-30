@@ -25,9 +25,12 @@ But before begin to compute with cuSPARSE you'll need to allow to compute with u
   CUBSPARSE_64_80.cusparseSetMatType(descrA, cusparseMatrixType_t.CUSPARSE_MATRIX_TYPE_GENERAL);
   CUBSPARSE_64_80.cusparseSetMatIndexBase(descrA , cusparseIndexBase_t.CUSPARSE_INDEX_BASE_ZERO);
 ```
-S = simple (float)
-csr = compressed sparse row
-mv = matrix by vector
+
+
+S = simple (float)  
+csr = compressed sparse row  
+mv = matrix by vector  
+
 <p> </p>  
 
 <table ><tr><td width="230px"><a href="https://github.com/altimesh/hybridizer-basic-samples/wiki/BlackScholesFloat4">BlackScholes with float4</a></td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Libraries]]</td></tr></table>
