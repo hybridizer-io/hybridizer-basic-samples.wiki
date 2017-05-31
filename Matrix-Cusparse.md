@@ -26,7 +26,7 @@ to use a cuSPARSE function you need to initialize the cuSPARSE library with a cu
   CUBSPARSE_64_80.cusparseSetMatType(descrA, cusparseMatrixType_t.CUSPARSE_MATRIX_TYPE_GENERAL);
   CUBSPARSE_64_80.cusparseSetMatIndexBase(descrA , cusparseIndexBase_t.CUSPARSE_INDEX_BASE_ZERO);
 ```
-we use the cuSPARSE function `cusparseScsrmv` the following is why we use this function.
+we use the cuSPARSE function `cusparseScsrmv` the following is why we use this function.  
 S = simple (float)  
 csr = compressed sparse row  
 mv = matrix by vector  
