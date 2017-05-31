@@ -3,6 +3,7 @@ You'll need to include the using directive `using Hybridizer.Runtime.CUDAImports
 
 But before begin to compute with cuSPARSE you'll need to allow to compute with unsafe code and change the program class which contains the main function with unsafe : `unsafe class Program`.
 
+Then we initialize a sparse matrix and two vector.
 ```C#
   const int rowsCount = 20000000;
   SparseMatrix a = SparseMatrix.Laplacian_1D(rowsCount);
@@ -13,7 +14,7 @@ But before begin to compute with cuSPARSE you'll need to allow to compute with u
   float alpha = 1.0f;
   float beta = 0.0f;
 ```
-
+to use a cuSPARSE function you need to initialize the cuSPARSE library with a cusparseHandle_t and the function `cusparseCreate`
 ```C#
   cusparseHandle_t handle;
   CUBSPARSE_64_80.cusparseCreate(out handle);
@@ -25,11 +26,29 @@ But before begin to compute with cuSPARSE you'll need to allow to compute with u
   CUBSPARSE_64_80.cusparseSetMatType(descrA, cusparseMatrixType_t.CUSPARSE_MATRIX_TYPE_GENERAL);
   CUBSPARSE_64_80.cusparseSetMatIndexBase(descrA , cusparseIndexBase_t.CUSPARSE_INDEX_BASE_ZERO);
 ```
-
-
+we use the cuSPARSE function `cusparseScsrmv` the following is why we use this function.
 S = simple (float)  
 csr = compressed sparse row  
 mv = matrix by vector  
+
+```C#
+[DllImport("cusparse64_80.dll", EntryPoint = "cusparseScsrmv", CallingConvention = CallingConvention.Cdecl)]
+public static extern unsafe cusparseStatus_t cusparseScsrmv(cusparseHandle_t handle,
+                                              cusparseOperation_t transA,
+                                              int m,
+                                              int n,
+                                              int nnz,
+                                              float* alpha,
+                                              cusparseMatDescr_t descrA,
+                                              [MarshalAs(UnmanagedType.CustomMarshaler, MarshalTypeRef = typeof(CudaMarshaler))] float[] csrValA,
+                                              [MarshalAs(UnmanagedType.CustomMarshaler, MarshalTypeRef = typeof(CudaMarshaler))] int[] csrRowPtrA,
+                                              [MarshalAs(UnmanagedType.CustomMarshaler, MarshalTypeRef = typeof(CudaMarshaler))] int[] csrColIndA,
+                                              [MarshalAs(UnmanagedType.CustomMarshaler, MarshalTypeRef = typeof(CudaMarshaler))] float[] x,
+                                              float* beta,
+                                              [MarshalAs(UnmanagedType.CustomMarshaler, MarshalTypeRef = typeof(CudaMarshaler))] float[] b);
+```
+
+
 
 <p> </p>  
 
