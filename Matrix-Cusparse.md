@@ -14,17 +14,24 @@ Then we initialize a sparse matrix and two vector.
   float alpha = 1.0f;
   float beta = 0.0f;
 ```
-to use a cuSPARSE function you need to initialize the cuSPARSE library with a cusparseHandle_t and the function `cusparseCreate`
+To use a cuSPARSE function you need to initialize the cuSPARSE library with a cusparseHandle_t and the function `cusparseCreate`, afteur we initialize a cusparseOperation_t to operations need to be performed with the sparse matrix. 
+
 ```C#
   cusparseHandle_t handle;
   CUBSPARSE_64_80.cusparseCreate(out handle);
 
   cusparseOperation_t transA = cusparseOperation_t.CUSPARSE_OPERATION_NON_TRANSPOSE;
+```
 
+
+
+```C#
   cusparseMatDescr_t descrA;
   CUBSPARSE_64_80.cusparseCreateMatDescr(out descrA);
   CUBSPARSE_64_80.cusparseSetMatType(descrA, cusparseMatrixType_t.CUSPARSE_MATRIX_TYPE_GENERAL);
   CUBSPARSE_64_80.cusparseSetMatIndexBase(descrA , cusparseIndexBase_t.CUSPARSE_INDEX_BASE_ZERO);
+
+  Multiply(handle, transA, a.rows.Length -1, x.Length,a.data.Length,alpha, descrA, a.data,a.rows,a.indices,x,beta,b);
 ```
 we use the cuSPARSE function `cusparseScsrmv` the following is why we use this function.  
 S = simple (float)  
