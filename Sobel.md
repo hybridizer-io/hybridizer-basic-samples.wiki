@@ -72,7 +72,7 @@ Then, we can save the image.
 ```
 
 **The result is the following :**  
-![lena sobel](https://github.com/altimesh/hybridizer-basic-samples/blob/master/HybridizerBasicSamples/2.Imaging/Sobel/lena-sobel.bmp?raw=true "Lena Sobel")
+![lena sobel](https://github.com/altimesh/hybridizer-basic-samples/blob/master/HybridizerBasicSamples/2.Imaging/Sobel/Sobel/lena-sobel.bmp?raw=true "Lena Sobel")
 
 <p> </p>  
 
