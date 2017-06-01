@@ -4,6 +4,7 @@ You'll need to include the using directive `using Hybridizer.Runtime.CUDAImports
 But before begin to compute with cuSPARSE you'll need to allow to compute with unsafe code and change the program class which contains the main function with unsafe : `unsafe class Program`.
 
 Then we initialize a sparse matrix and two vector.
+
 ```C#
   const int rowsCount = 20000000;
   SparseMatrix a = SparseMatrix.Laplacian_1D(rowsCount);
@@ -23,7 +24,7 @@ To use a cuSPARSE function you need to initialize the cuSPARSE library with a cu
   cusparseOperation_t transA = cusparseOperation_t.CUSPARSE_OPERATION_NON_TRANSPOSE;
 ```
 
-
+After we need to describe the shape and properties of the matrix it's why we use a cusparseMatDescr_t and we use many function to update the matrix description.
 
 ```C#
   cusparseMatDescr_t descrA;
