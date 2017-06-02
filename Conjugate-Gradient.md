@@ -22,7 +22,7 @@ Then as we use some ResidentArray, we need to create two function to refresh the
 
 
 In this project a lot of function get the `EntryPoint` attribute to allow to use them on the device.
-
+And we use a function which is in an other dll then we create a function that call the function in the dll, the function that is in the dll get the DllImport attribut with few parameters to specify the desired function in the dll.
 ```C#
   public static float ScalarProd(FloatResidentArray X, FloatResidentArray Y, int N)
   {
