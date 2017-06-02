@@ -29,8 +29,9 @@ In this project a lot of function get the `EntryPoint` attribute to allow to use
       return inner_scalar_prod((float*) X.DevicePointer, (float*) Y.DevicePointer, N);
       //return ParallelEnumerable.Range(0, N).Sum(i => X[i] * Y[i]);
   }
+
   [DllImport("hybridizer_cuda_reduction.dll", CallingConvention = CallingConvention.Cdecl, EntryPoint = "ScalarProd_float")]
-      public extern static float inner_scalar_prod(float* X, float* Y, int N);
+  public extern static float inner_scalar_prod(float* X, float* Y, int N);
 ```
 
 
