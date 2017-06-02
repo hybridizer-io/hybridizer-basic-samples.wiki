@@ -1,4 +1,5 @@
 This project is the conjugate gradient method and it use a sparse matrix class to materialize a matrix.
+The Conjugate Gradient is an iterative method which try to find a numerical solution of particular system of linear equation.
 
 We use a sparse matrix like the other project but we use some `FloatResidentArray` and `IntResidentArray` instead of float and int arrays.  
  //Explication des resident array.  
@@ -19,10 +20,18 @@ Then as we use some ResidentArray, we need to create two function to refresh the
   }
 ```
 
-`ConjugateGradient` is an iterative function which try to find a numerical solution of particular system of linear equation.
 
+In this project a lot of function get the `EntryPoint` attribute to allow to use them on the device.
 
-
+```C#
+  public static float ScalarProd(FloatResidentArray X, FloatResidentArray Y, int N)
+  {
+      return inner_scalar_prod((float*) X.DevicePointer, (float*) Y.DevicePointer, N);
+      //return ParallelEnumerable.Range(0, N).Sum(i => X[i] * Y[i]);
+  }
+  [DllImport("hybridizer_cuda_reduction.dll", CallingConvention = CallingConvention.Cdecl, EntryPoint = "ScalarProd_float")]
+      public extern static float inner_scalar_prod(float* X, float* Y, int N);
+```
 
 
 <p> </p>  
