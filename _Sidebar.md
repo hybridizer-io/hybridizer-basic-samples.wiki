@@ -17,4 +17,3 @@
   - [BlackScholes with float4](BlackScholesFloat4)
 - Vendor Library Integration
   - [[Matrix Cusparse]]
-- [[Libraries]]
