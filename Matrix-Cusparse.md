@@ -39,6 +39,8 @@ S = simple (float)
 csr = compressed sparse row  
 mv = matrix by vector  
 
+With the DllImport attribute you specify in which dll the function is located, the name of the function and how we call this.  
+This function take some arrays in parameters, in the device code, the arrays are pointer it's why we use MarshalAs attribute on these parameters, then you select the unmanaged type and the type of marshaler, here it's a custom type and it's a cuda marshaler.
 ```C#
 [DllImport("cusparse64_80.dll", EntryPoint = "cusparseScsrmv", CallingConvention = CallingConvention.Cdecl)]
 public static extern unsafe cusparseStatus_t cusparseScsrmv(cusparseHandle_t handle,
