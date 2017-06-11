@@ -1,7 +1,7 @@
 **The Sobel operator** is used in image processing and computer vision, particularly within edge detection algorithms where it creates an image emphasising edges.
 
 For this example with use this image (with this sample only black and white images work):  
-![lena](https://github.com/altimesh/hybridizer-basic-samples/blob/master/HybridizerBasicSamples/2.Imaging/Sobel/lena512.bmp?raw=true "Lena")
+![lena](https://github.com/altimesh/hybridizer-basic-samples/blob/master/HybridizerBasicSamples/2.Imaging/Sobel/Sobel/lena512.bmp?raw=true "Lena")
 
 Firstly, we read the image and create an result image with the same size, we also create 3 1D byte vectors to convert the image and easily compute it.
 
