@@ -8,7 +8,6 @@
 
 ## Examples
 
-- [[Utils]]
 - Simple
   - [[Hello World]]
   - [[MandelBrot]]
@@ -26,3 +25,4 @@
   - [BlackScholes with float4](BlackScholesFloat4)
 - Vendor Library Integration
   - [[Matrix Cusparse]]
+- [[Utils]]
