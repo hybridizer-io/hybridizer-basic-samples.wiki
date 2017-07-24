@@ -1,5 +1,5 @@
-This sample do exactly the same compute than the previous but it uses float4 instead of float.
-The only thing is a thread works now on 4 option instead of one. The using of float4 reduce the compute time because it store and load data in size128 that have a better bandwidth than the float with size32.  
+This sample do exactly the same computations than the [[BlackScholes]] but it uses float4 instead of float.
+The only difference is that a thread now works on 4 options at the same time. The usage of float4 reduces the compute time because memory operations are performed by 128 bits (wide load) that have a better bandwidth than 32 bits loads/store. At the same time, it introduces Instruction Level Parallelism (ILP), which hide latency of some arithmetic operations, such as divisions.  
 
 **Black Scholes float4 :**  
 ![float4](https://img4.hostingpics.net/pics/713811Blackscholesloadstore128.jpg "float4 size128") 
