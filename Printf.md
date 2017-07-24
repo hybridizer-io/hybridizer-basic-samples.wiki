@@ -1,4 +1,6 @@
-This sample is how to write something on the console.  
+Print to standard output is an old-school but still useful way to debug. 
+
+This sample is how to write formatted text on the console.  
 
 The Hybridizer allows the use of `Console.Out.Write()` to write someting on the console, the code will generate a `printf()` in device code. It displays the thread id and the block id with the indice of the array the thread use. 
 
