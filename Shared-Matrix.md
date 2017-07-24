@@ -1,21 +1,8 @@
-Like the [[Naive Matrix]] project, this project is used to multiply two matrices each other, but we use an other concept to proceed to the compute, In this project you will see how you can use the shared memory with the hybridizer.
+Like the [[Naive Matrix]] project, this project is used to multiply two matrices each other, but here we use shared memory.
 
-The initialization is the same than the [[Naive Matrix]] until the creation of the Hybrunner object, the sixth `SetDistrib` parameters now will have the value of the shared memory size we want to allocate.
+This sample demonstrates usage of shared memory, and thread synchronization functionalities. 
 
-```C#
-  HybRunner runner = HybRunner.Cuda("SharedMatrix_CUDA.dll").SetDistrib(4, 5, 32, 32, 1, 1024*2*8);
-  dynamic wrapper = runner.Wrap(new Program());
-```
-
-Now we will call the `multiply` function with our two matrices.
-
-```C#
-  wrapper.Multiply(res_cuda, matrixA, matrixB, matrixA.Width);
-
-  Multiply(res_net, matrixA, matrixB, matrixA.Width);
-```
-
-You will see some new features in the `multiply` function to use the shared memory. the first is the `SharedMemoryAllocator<typename>`, it allow the uses of the shared memory, you can create some array of the type you want that uses the shared memory with it. the array size is the product between the x block dimension and the y block dimension. Then we compute the matrices in blocks, not element by element.
+As in CUDA SDK, we allocate a shared buffer to store blocks of input matrices. This is done in C# with a `SharedMemoryAllocator<T>`. 
 
 ```C#
   SharedMemoryAllocator<float> allocator = new SharedMemoryAllocator<float>();
@@ -24,7 +11,7 @@ You will see some new features in the `multiply` function to use the shared memo
   float[] cacheB = allocator.allocate(blockDim.y * blockDim.x);
 ```
 
-After that we need a double loop to compute each block, and then we can memorize the thread index, we reallycompute in the third loop, we fill the cache with corresponding elements and we  call the `SyncThreads()` function, it's very important, with that function, we synchronize all the thread and wait if there are somme who don't finished to compute. Then we can compute the multiplication and resynchronize the threads after.  
+The rest of the algorithm is similar to what is done in CUDA SDK. We first populate a shared memory cache, then put a barrier on the block, and write back the computed data: 
 
 ```C#
   for (int by = blockIdx.y; by < size / blockDim.y; by += gridDim.y)
