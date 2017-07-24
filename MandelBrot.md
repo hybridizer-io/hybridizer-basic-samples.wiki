@@ -36,9 +36,9 @@ The `IterCount` function is used to compute the number of iterations before sequ
   }
 ```
 
-The function is plain scalar C# code, decorated with [Kernel] to ensure it will generate a device function. 
+The function is plain scalar C# code, decorated with `[Kernel]` to ensure it will generate a device function. 
 
-In order to get best performances, we need to perform computations on a 2D grid (to save registers and distribute the work evenly among multiprocessors). This is possible since Hybridizer supports it: 
+In order to get best performances, we need to perform computations on a 2D grid (to save registers and distribute work evenly among multiprocessors): 
 
 ```C#
     [EntryPoint("run")]
@@ -63,6 +63,16 @@ As usual, we wrap the parent type and invoke this entry point:
     dynamic wrapper = runner.Wrap(new Program());
     wrapper.Run(light, 0, N);
 ```
+
+The C# code (not accelerated), can still be called in a `Parallel.For`:
+
+```C#
+Parallel.For(0, N, (line) =>
+{
+    Run(light, line, line + 1);
+});
+```
+
 
 Performance results of various versions can be found on our <a href="http://hybridizer.io/mandelbrot-with-hybridizer/" target="_blank">website</a>.
 
