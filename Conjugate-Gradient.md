@@ -1,4 +1,4 @@
-The Conjugate Gradient is an iterative/direct method to solve a linear system of equations. In our case, as often, the matrix is sparse (only a few elements are non-zero). 
+The Conjugate Gradient is an iterative/direct method to solve a linear system of equations. In our case, as often, the matrix is sparse (only a few elements per line are non-zero). 
 Since we perform many operations on vectors and matrices on device without the need to copy back, we want data to stay on device for the entire algorithm lifetime. 
 
 This sample therefore demonstrates usage of `FloatResidentArray` and `IntResidentArray`, which are designed exactly in that purpose. We also demonstrate usage of handwritten library for reduction.
