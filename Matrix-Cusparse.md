@@ -1,10 +1,12 @@
-This project is a matrix multiplication with a vector using sparse matrices and the cuSPARSE library. The cuSPARSE library contains some basic linear algebra subroutines to compute sparse matrices.  
-You'll need to include the using directive `using Hybridizer.Runtime.CUDAImports.cusparse;` to be able to use cuSPARSE.
+This example demonstrates usage of third party library (cusparse). 
 
-But before begin to compute with cuSPARSE you'll need to allow to compute with unsafe code and change the program class which contains the main function with unsafe : `unsafe class Program`.
+This project is a sparse matrix multiplication. Instead of writing the code by ourselves in C#, we call an external entry point in cuSparse. 
 
-Then we initialize a sparse matrix and two vector.
+CuSparse code is unsafe, so build options must allow unsafe code, and program must be marked as unsafe : `unsafe class Program`.
 
+## Main code
+
+### Initialization
 ```C#
   const int rowsCount = 20000000;
   SparseMatrix a = SparseMatrix.Laplacian_1D(rowsCount);
@@ -15,7 +17,9 @@ Then we initialize a sparse matrix and two vector.
   float alpha = 1.0f;
   float beta = 0.0f;
 ```
-To use a cuSPARSE function you need to initialize the cuSPARSE library with a cusparseHandle_t and the function `cusparseCreate`, afteur we initialize a cusparseOperation_t to operations need to be performed with the sparse matrix. 
+
+### cuSparse creation
+To use a cuSPARSE function it's needed to initialize the cuSPARSE library with a cusparseHandle_t and the function `cusparseCreate`. We then initialize a cusparseOperation_t, as we'd have done in C++: 
 
 ```C#
   cusparseHandle_t handle;
@@ -24,6 +28,7 @@ To use a cuSPARSE function you need to initialize the cuSPARSE library with a cu
   cusparseOperation_t transA = cusparseOperation_t.CUSPARSE_OPERATION_NON_TRANSPOSE;
 ```
 
+### Matrix initialization
 After we need to describe the shape and properties of the matrix it's why we use a cusparseMatDescr_t and we use many function to update the matrix description.
 
 ```C#
@@ -31,16 +36,10 @@ After we need to describe the shape and properties of the matrix it's why we use
   CUBSPARSE_64_80.cusparseCreateMatDescr(out descrA);
   CUBSPARSE_64_80.cusparseSetMatType(descrA, cusparseMatrixType_t.CUSPARSE_MATRIX_TYPE_GENERAL);
   CUBSPARSE_64_80.cusparseSetMatIndexBase(descrA , cusparseIndexBase_t.CUSPARSE_INDEX_BASE_ZERO);
-
-  Multiply(handle, transA, a.rows.Length -1, x.Length,a.data.Length,alpha, descrA, a.data,a.rows,a.indices,x,beta,b);
 ```
-we use the cuSPARSE function `cusparseScsrmv` the following is why we use this function.  
-S = simple (float)  
-csr = compressed sparse row  
-mv = matrix by vector  
 
-With the DllImport attribute you specify in which dll the function is located, the name of the function and how we call this.  
-This function take some arrays in parameters, in the device code, the arrays are pointer it's why we use MarshalAs attribute on these parameters, then you select the unmanaged type and the type of marshaler, here it's a custom type and it's a cuda marshaler.
+### Multiplication.
+We use the function `cusparseScsrmv` with P/Invoke: 
 ```C#
 [DllImport("cusparse64_80.dll", EntryPoint = "cusparseScsrmv", CallingConvention = CallingConvention.Cdecl)]
 public static extern unsafe cusparseStatus_t cusparseScsrmv(cusparseHandle_t handle,
@@ -58,7 +57,7 @@ public static extern unsafe cusparseStatus_t cusparseScsrmv(cusparseHandle_t han
                                               [MarshalAs(UnmanagedType.CustomMarshaler, MarshalTypeRef = typeof(CudaMarshaler))] float[] b);
 ```
 
-
+Data is marshalled with a custom marshaller (which will automatically copy data to device). 
 
 <p> </p>  
 
