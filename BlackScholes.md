@@ -68,7 +68,7 @@ Then we can call the function that get the EntryPoint attribute.
   });
 ```
 
-Now it's the `BlackScholes` function which gbet the EntryPoint attribute, it allow the compute of the blackScholes on the device and the host.
+Now it's the `BlackScholes` function which get the EntryPoint attribute, it allow the compute of the blackScholes on the device and the host.
 
 ```C#
   [EntryPoint]
@@ -99,7 +99,7 @@ Now it's the `BlackScholes` function which gbet the EntryPoint attribute, it all
   }
 ```
 
-Here we have many function which are created to use devices function.
+Here we have functions which are created as mapping onto device functions.
 
 ```C#
   [MethodImpl(MethodImplOptions.AggressiveInlining), IntrinsicFunction("fabsf")]
@@ -127,7 +127,7 @@ Here we have many function which are created to use devices function.
   }
 ```
 
-The cumulative normal distribution function
+An approximation of the cumulative normal distribution function:
 
 ```C#
   [Kernel]
@@ -151,7 +151,7 @@ The cumulative normal distribution function
 }
 ```
 
-Finally, we search the max and the average compute error between the host code and the device code. 
+Finally, we evaluate the max and the average compute error between the host code and the device code. 
 
 ```C#
   float maxCallError = 0.0F;
