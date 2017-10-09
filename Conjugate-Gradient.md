@@ -44,6 +44,7 @@ This symbols are later called from C# using P/Invoke:
         [DllImport("hybridizer_cuda_reduction.dll", CallingConvention = CallingConvention.Cdecl, EntryPoint = "ScalarProd_float")]
         public extern static float inner_scalar_prod(float* X, float* Y, int N);
 ```
+_It is possible to implement within C# the reduction and make use of CUB using IntrinsicFunction attributes, but using CUB is not supported in Hybridizer Essentials as of today._
 
 ## Main algorithm 
 
