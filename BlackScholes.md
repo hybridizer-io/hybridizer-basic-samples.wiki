@@ -39,7 +39,7 @@ We initialize the arrays, callResult is filled only with 0.0f, putResult with -1
   }
 ```
 
-Like the first examples, create and initialize a Hybrunner and a wrapper object to compute the code on the device.
+Like the first examples, create and initialize a HybRunner and a wrapper object to compute the code on the device.
 
 ```C#
   HybRunner runner = HybRunner.Cuda("BlackScholes_CUDA.dll").SetDistrib(20, 256);
