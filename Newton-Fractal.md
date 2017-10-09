@@ -80,7 +80,7 @@ Since we perform computations in Single precision and .Net framework only expose
 Decorated this way, any C# call to `fabsf` will generate a call to <a href="http://en.cppreference.com/w/c/numeric/math/fabs" target="_blank">C99 fabsf function</a>.
 
 
-**The result is the following (darker the color is, faster it converge) :**  
+**The result is the following (the darker the color is, the faster it converges) :**  
 <img alt="newton fractal" src ="https://img4.hostingpics.net/pics/274810newton.png" align="middle">
 
 <p> </p>  
