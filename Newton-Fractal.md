@@ -19,7 +19,7 @@ We compute the Newton Fractal on the [-1.5, 1.5]x[-1.5, 1.5] square. As for [[Ma
 
 In this example we use a 1D int2 vector to compute the image. In the first component we store the root identifier, and the required amount of iterations in the second component. 
 
-As for [[Mandelbrot]] and [[Sobel]], we distribute work on a 2D grid:
+As for [[Mandelbrot]] and [[Sobel Filter]], we distribute work on a 2D grid:
 
 ```C#
         [EntryPoint("run")]
