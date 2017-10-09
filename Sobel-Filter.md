@@ -3,7 +3,7 @@
 For this example with use this image (with this sample only grey level images work -- 1 byte pixels):  
 ![lena](https://github.com/altimesh/hybridizer-basic-samples/blob/master/HybridizerBasicSamples/2.Imaging/Sobel/Sobel/lena512.bmp?raw=true "Lena")
 
-As for [[Mandelbrot]], Sobel filter operates better on a 1D grid. We therefore distributed work this way: 
+As for [[Mandelbrot]], in this sample we operate on linear storage (1D array) to apply Sobel filter. We therefore distributed work this way: 
 
 ```C#
         [EntryPoint]
@@ -47,7 +47,7 @@ As for [[Mandelbrot]], Sobel filter operates better on a 1D grid. We therefore d
 
 
 
-Firstly, we read the image and create an result image with the same size, we also create 3 1D byte vectors to convert the image and easily compute it.
+Firstly, we read the image and create an result image with the same size, we also create three 1D byte vectors to convert the image and compute the filter on it.
 
 ```C#
   Bitmap baseImage = (Bitmap)Image.FromFile("lena512.bmp");
@@ -59,7 +59,7 @@ Firstly, we read the image and create an result image with the same size, we als
   byte[] outputPixels = new byte[width * height];  
 ```
 
-After we need to convert the image into a byte vector:
+We also need to convert the image into a byte vector (here a naive approach using the blue component):
 
 ```C#
   ReadImage(inputPixels, baseImage, width, height);
@@ -89,10 +89,10 @@ Now we can launch the `ComputeSobel()` function which get the EntryPoint attribu
   wrapper.ComputeSobel(outputPixels, inputPixels, width, height, 0, height);
 ```
 
-Then, we can save the image.
+Finally, we can save the image.
 
 ```C#
-  SaveImage("lena-sobel.bmp", outputPixels, width, height);
+  SaveImage("lena-sobel.png", outputPixels, width, height);
 
   public static void SaveImage(string nameImage, byte[] outputPixel, int width, int height)
   {
