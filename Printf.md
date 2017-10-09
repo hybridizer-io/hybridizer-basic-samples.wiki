@@ -43,4 +43,6 @@ Then we will have the following display on the console at the end of the program
 
 <p> </p>  
 
+As you can see, CUDA does not guarantee any ordering in the execution nor of printf statements.
+
 <table ><tr><td width="230px">[[MandelBrot]]</td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Sobel]]</td></tr></table>
