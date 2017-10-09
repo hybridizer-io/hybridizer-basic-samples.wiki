@@ -74,7 +74,7 @@ Parallel.For(0, N, (line) =>
 ```
 
 
-Performance results of various versions can be found on our <a href="http://hybridizer.io/mandelbrot-with-hybridizer/" target="_blank">website</a>.
+Performance results of various versions can be found on our <a href="http://www.altimesh.com/mandelbrot-with-hybridizer/" target="_blank">website</a>.
 
 <img src="https://github.com/altimesh/hybridizer-basic-samples/blob/master/HybridizerBasicSamples/1.Simple/Mandelbrot/Mandelbrot/bin/x64/Release/mandelbrot.png" alt="mandelbrot rendering" title="mandelbrot rendering" />  
 
