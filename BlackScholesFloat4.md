@@ -1,5 +1,5 @@
 This sample do exactly the same computations than the [[BlackScholes]] but it uses float4 instead of float.
-The only difference is that a thread now works on 4 options at the same time. The usage of float4 reduces the compute time because memory operations are performed by 128 bits (wide load) that have a better bandwidth than 32 bits loads/store. At the same time, it introduces Instruction Level Parallelism (ILP), which hide latency of some arithmetic operations, such as divisions.  
+The only difference is that a thread now works on 4 options at the same time. The usage of float4 reduces the compute time because memory operations are performed by 128 bits (wide load) that have a better bandwidth than 32 bits loads/store. At the same time, it introduces Instruction Level Parallelism (ILP), which improve performance especially on architectures such as Kepler where number of compute units (6) is larger than number of instruction dispatch units (4).  
 
 **Black Scholes float4 :**  
 ![float4](https://github.com/altimesh/hybridizer-basic-samples/blob/master/HybridizerBasicSamples/4.Finance/BlackScholesFloat4/BlackScholesFloat4/wide_loads.png "float4 size128") 
