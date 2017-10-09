@@ -4,7 +4,7 @@
   - [[MandelBrot]]
   - [[Printf]]
 - Imaging
-  - [[Sobel]]
+  - [[Sobel Filter]]
 - Maths
   - [[Newton Fractal]]
   - [[Naive Matrix]]
