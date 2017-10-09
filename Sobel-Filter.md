@@ -3,7 +3,7 @@
 For this example with use this image (with this sample only grey level images work -- 1 byte pixels):  
 ![lena](https://github.com/altimesh/hybridizer-basic-samples/blob/master/HybridizerBasicSamples/2.Imaging/Sobel/Sobel/lena512.bmp?raw=true "Lena")
 
-As for [[Mandelbrot]], in this sample we operate on linear storage (1D array) to apply Sobel filter. We therefore distributed work this way: 
+As for [[Mandelbrot]], in this sample we operate on linear storage (1D array) to apply Sobel filter, distributing work on a 2D grid. We therefore distributed work this way: 
 
 ```C#
         [EntryPoint]
