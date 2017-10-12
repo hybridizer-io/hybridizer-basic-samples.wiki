@@ -1,4 +1,4 @@
-We support multidimensional arrays. As such, we slightly modified the [[Sobel]] example to use 2D arrays. 
+We support multidimensional arrays. As such, we slightly modified the [[Sobel filter]] example to use 2D arrays. 
 This is logical for image processing, since we don't have to compute indices ourselves anymore. 
 
 The only modifications are the following:
