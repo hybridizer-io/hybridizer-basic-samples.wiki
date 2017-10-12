@@ -3,7 +3,7 @@ This is logical for image processing, since we don't have to compute indices our
 
 The only modifications are the following:
 
-* buffers are now 2D arrays:   
+buffers are now 2D arrays:   
 ```C#
 byte[,] inputPixels = new byte[size, size];  
 byte[,] outputPixels = new byte[size, size];
