@@ -5,6 +5,7 @@
   - [[Printf]]
 - Imaging
   - [[Sobel Filter]]
+  - [[Sobel 2D]]
 - Maths
   - [[Newton Fractal]]
   - [[Naive Matrix]]
