@@ -32,4 +32,4 @@ This code (indices and GetLength method) will be mapped to an internal represent
 
 ![visual studio option](http://www.altimesh.com/wp-content/uploads/2017/10/multidimensionalarraysupport.png)
 
-<table ><tr><td width="230px">[[Sobel filter]]</td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right"><a href="https://github.com/altimesh/hybridizer-basic-samples/wiki/BlackScholesFloat4">BlackScholes with float4</a></td></tr></table>
+<table ><tr><td width="230px">[[Sobel filter]]</td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Newton fractal]]</td></tr></table>
