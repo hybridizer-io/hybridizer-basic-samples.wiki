@@ -1,4 +1,4 @@
-<img src ="http://www.altimesh.com/Content/Images/AltimeshWebLogo.png" alt = "Altimesh Logo" align="middle"/>
+<img src ="http://www.altimesh.com/wp-content/uploads/2017/07/Altimesh256x256.png" alt = "Altimesh Logo" align="middle"/>
 
 <br/>
 <br/>
