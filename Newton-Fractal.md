@@ -85,4 +85,4 @@ Decorated this way, any C# call to `fabsf` will generate a call to <a href="http
 
 <p> </p>  
 
-<table ><tr><td width="230px">[[Sobel 2D]]</td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Naive Matrix]]</td></tr></table>
+<table ><tr><td width="230px">[[Sobel Lock]]</td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Naive Matrix]]</td></tr></table>
