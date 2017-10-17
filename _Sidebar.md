@@ -6,6 +6,7 @@
 - Imaging
   - [[Sobel Filter]]
   - [[Sobel 2D]]
+  - [[Sobel Lock]]
 - Maths
   - [[Newton Fractal]]
   - [[Naive Matrix]]
