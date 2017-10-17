@@ -32,4 +32,4 @@ cuda.Memcpy(dest, d_result, imageBytes, cudaMemcpyKind.cudaMemcpyDeviceToHost);
 cuda.DeviceSynchronize();
 ```
 
-
+<table ><tr><td width="230px">[[Sobel 2D]]</td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Newton Fractal]]</td></tr></table>
