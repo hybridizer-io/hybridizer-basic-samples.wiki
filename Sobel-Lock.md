@@ -11,7 +11,7 @@ var lockedSource = baseImage.LockBits(new Rectangle(0, 0, baseImage.Width, baseI
 IntPtr srcData = lockedSource.Scan0;
 ```
 
-Once done, we can [pin](http://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__MEMORY.html#group__CUDART__MEMORY_1ge8d5c17670f16ac4fc8fcb4181cb490c)src and destination memory for CUDA usage : 
+Once done, we can [pin](http://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__MEMORY.html#group__CUDART__MEMORY_1ge8d5c17670f16ac4fc8fcb4181cb490c) source and destination memory for CUDA usage : 
 ```C#
 cuda.HostRegister(srcData, imageBytes, (uint) cudaHostAllocFlags.cudaHostAllocMapped);
 cuda.HostRegister(destData, imageBytes, (uint)cudaHostAllocFlags.cudaHostAllocMapped);
