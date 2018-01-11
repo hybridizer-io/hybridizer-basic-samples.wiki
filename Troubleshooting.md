@@ -30,6 +30,9 @@ Sometimes the steps above don't work. Fortunately there is another way to remove
 1. Close Visual Studio
 2. As for Visual Studio 2017, search for the registry key HKCU\Software\ALTIMESH\Hybridizer\vsixInstallPath.xx.0, where xx is the Visual Studio version (11 for 2012, 12 for 2013 and 14 for 2015). 
 3. Delete the directory pointed by this registry key. 
-4. Search for the registry key Computer\HKEY_CURRENT_USER\Software\Microsoft\VisualStudio\14.0\ExtensionManager\EnabledExtensions, and delete the string Altimesh.HybridizerExtension.Essentials.xxx
+4. Search for the registry key Computer\HKEY_CURRENT_USER\Software\Microsoft\VisualStudio\xx.0\ExtensionManager\EnabledExtensions, and delete the string Altimesh.HybridizerExtension.Essentials.xxx
+
+![](http://www.altimesh.com/wp-content/uploads/2018/01/visual-studio-extensions-registries.png)
+
 5. Do the same thing in Computer\HKEY_CURRENT_USER\Software\Microsoft\VisualStudio\14.0\ExtensionManager\PendingDeletions
 
