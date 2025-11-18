@@ -1,4 +1,4 @@
-<img src ="https://hybridizer.io/_astro/logo.HuZBSRen_Z2gjLy5.svg" alt = "Hybridizer Logo" align="middle"/>
+<img src ="https://hybridizer.io/images/logo.svg" alt = "Hybridizer Logo" align="middle"/>
 
 <br/>
 <br/>
