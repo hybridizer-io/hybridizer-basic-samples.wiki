@@ -1,4 +1,4 @@
-<img src ="http://www.altimesh.com/wp-content/uploads/2017/07/Altimesh256x256.png" alt = "Altimesh Logo" align="middle"/>
+<img src ="https://hybridizer.io/_astro/logo.HuZBSRen_Z2gjLy5.svg" alt = "Hybridizer Logo" align="middle"/>
 
 <br/>
 <br/>
