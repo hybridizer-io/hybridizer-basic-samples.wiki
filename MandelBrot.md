@@ -74,7 +74,7 @@ Parallel.For(0, N, (line) =>
 ```
 
 
-Performance results of various versions can be found on our <a href="https://hybridizer.io/blog/hybridizer-fractal-demo-application/" target="_blank">website</a>.
+Performance results of various versions can be found on this <a href="https://hybridizer.io/blog/hybridizer-fractal-demo-application/" target="_blank">blog</a>.
 
 <img src="https://hybridizer.io/_astro/mandelbrot-app.DwBMmxks_ZVhPhj.webp" alt="mandelbrot rendering" title="mandelbrot rendering" />  
 
