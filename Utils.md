@@ -1,65 +1,63 @@
-This project is a utility project, which gathers commons classes/methods from different projects.  
-To use classes/methods for a project you'll need to add a reference from this project and this using directive : 
-```C#
-  using Hybridizer.Basic.Utilities
+# Utils
+
+Helpers shared by the samples, packaged in `src/0.Utils/Utilities/`. Reference the project from your sample csproj:
+
+```xml
+<ProjectReference Include="..\..\0.Utils\Utilities\Utilities.csproj" />
 ```
 
-### Naive Matrix Class
-
-This class is a simple matrix class with one attribute: an 1D array of float and two properties: the height and the width of the matrix.  
-You can create an Matrix with your height and width or use the default constructor to have a 1024*1024 matrix. 
-```C#
-  NaiveMatrix a = new NaiveMatrix();
-  NaiveMatrix b = new NaiveMatrix(5,5); //use a matrix 5*5
-```
-The matrix can be filled with some random float that are between two values (default is between 0 and 1), you can access on a value with the following syntax : matrix[indice]
-```C#
-  a.FillMatrix(); 
-  b.FillMatrix(1.0f,1.0f);
-  float c = b[4] ;
-```
-You can Write the matrix on the console.
-```C#
-  b.WriteMatrix();
-
-  /* the display will be the following:
-   * 1  1  1  1  1
-   * 1  1  1  1  1
-   * 1  1  1  1  1
-   * 1  1  1  1  1
-   * 1  1  1  1  1 */
+```csharp
+using Hybridizer.Basic.Utilities;
 ```
 
-### Random Extension
-This class is an extension to the random class, we implement a random for float, float2 and float4 type . There is a default value that are between 0 and 1.
-```C#
-  Random a = new random(Guid.NewGuid().GetHashCode()); 
-  float f1 = a.NextFloat();
-  float2 f2 = a.NextFloat2();
-  float4 f4 = a.nextFloat4(10.0f,15.0f);
+Source: [src/0.Utils/Utilities/](https://github.com/hybridizer-io/hybridizer-basic-samples/tree/master/src/0.Utils/Utilities)
+
+## NaiveMatrix
+
+Flat row-major `float[]` matrix with row/column sugar.
+
+```csharp
+NaiveMatrix a = new NaiveMatrix();       // 1024 × 1024
+NaiveMatrix b = new NaiveMatrix(5, 5);   // 5 × 5
+a.FillMatrix();                          // random in [0,1)
+b.FillMatrix(1.0f, 1.0f);                // all ones
+float v = b[4];                           // flat-index access
+b.WriteMatrix();                          // print to console
 ```
 
-### Vector Operation
-This class regroup three basics operation between 1D arrays of float, there are the addition, the substration and the multiplication between a float and an array.
-```C#
-  float[] a = new float[5] {1,2,3,4,5};
-  float[] b = new float[5] {10,20,30,40,50};
-  float[] add = VectorOperation.AddVector(a,b); // {11,22,33,44,55}
-  float[] sub = VectorOperation.SubstractVector(b,a); // {9,18,27,36,45}
-  float[] multiply = VectorOperation.Multiply(5,a); // {5,10,15,20,25}
+Used by [[Naive Matrix]] and [[Shared Matrix]].
+
+## VectorOperation
+
+Element-wise `Add`, `Substract`, scalar `Multiply`.
+
+```csharp
+float[] a = {1,2,3,4,5}, b = {10,20,30,40,50};
+var add = VectorOperation.AddVector(a, b);           // {11,22,33,44,55}
+var sub = VectorOperation.SubstractVector(b, a);      // {9,18,27,36,45}
+var mul = VectorOperation.Multiply(5, a);             // {5,10,15,20,25}
 ```
 
+## VectorReader
 
-### Vector Reader
-This class is used to create some 1D arrays of float and specialy from a mtx file like those which we can find [here](http://yifanhu.net/GALLERY/GRAPHS/search.html).
+Random / splat / Matrix-Market loaders.
 
-```C#
-  float[] random = VectorReader.GetRandomVector(10); // array of 10 float with values between 0 and 1
-  float[] flat = VectorReader.GetFlatVector(10, 4); // {4,4,4,4,4,4,4,4,4,4}
-  float[] fromFile = VectorReader.ReadVectorFromFile("PathToMtxFile"); //generate the vector corresponding to the mtx file.
+```csharp
+var rnd  = VectorReader.GetRandomVector(10);
+var flat = VectorReader.GetSplatVector(10, 4.0f);
+var mtx  = VectorReader.ReadVectorFromFile("path.mtx");
 ```
 
+## Random extensions
 
-<p> </p>  
+`Random.NextFloat()`, `NextFloat2()`, `NextFloat4()` with optional bounds. Used by [[BlackScholes float4]] for batched test data.
 
-<table ><tr><td width="230px"></td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Hello World]]</td></tr></table>
+## SatelliteLoader
+
+Locates the `<ProjectName>_CUDA.dll` generated next to the calling assembly. The samples all use:
+
+```csharp
+HybRunner runner = SatelliteLoader.Load().SetDistrib(...);
+```
+
+rather than hard-coding the filename via `HybRunner.Cuda("Foo_CUDA.dll")`. Easier to refactor / rename.

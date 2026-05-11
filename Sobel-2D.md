@@ -1,35 +1,26 @@
-We support multidimensional arrays. As such, we slightly modified the [[Sobel filter]] example to use 2D arrays. 
-This is logical for image processing, since we don't have to compute indices ourselves anymore. 
+# Sobel 2D
 
-The only modifications are the following:
+Same Sobel as [[Sobel Filter]], but the buffers are `byte[,]` (rank-2) instead of flat 1D. Hybridizer marshals multidimensional arrays natively — no manual `i * width + j` indexing in the kernel.
 
-buffers are now 2D arrays:   
-```C#
-byte[,] inputPixels = new byte[size, size];  
-byte[,] outputPixels = new byte[size, size];
-```
+Source: [src/2.Imaging/Sobel_2D/Program.cs](https://github.com/hybridizer-io/hybridizer-basic-samples/blob/master/src/2.Imaging/Sobel_2D/Program.cs)
 
-We therefore modified the main kernel this way: 
-
-```C#
+```csharp
 [EntryPoint]
 public static void ComputeSobel(byte[,] outputPixel, byte[,] inputPixel)
 {
     int size = inputPixel.GetLength(0);
     for (int i = threadIdx.y + blockIdx.y * blockDim.y; i < size; i += blockDim.y * gridDim.y)
+    for (int j = threadIdx.x + blockIdx.x * blockDim.x; j < size; j += blockDim.x * gridDim.x)
     {
-        for (int j = threadIdx.x + blockIdx.x * blockDim.x; j < size; j += blockDim.x * gridDim.x)
-        {   
-            int output = 0;
-            if (i > 0 && j > 0 && i < size - 1 && j < size - 1)
-            {
-                byte topl = inputPixel[i-1, j-1];
-                byte top = inputPixel[i, j-1];
-                ...
+        if (i == 0 || j == 0 || i == size - 1 || j == size - 1) continue;
+
+        int output = Math.Abs(inputPixel[i-1, j-1] + 2*inputPixel[i, j-1] + inputPixel[i+1, j-1]
+                            - inputPixel[i-1, j+1] - 2*inputPixel[i, j+1] - inputPixel[i+1, j+1])
+                   + Math.Abs(inputPixel[i-1, j-1] + 2*inputPixel[i-1, j] + inputPixel[i-1, j+1]
+                            - inputPixel[i+1, j-1] - 2*inputPixel[i+1, j] - inputPixel[i+1, j+1]);
+        outputPixel[i, j] = (byte) Math.Min(255, output);
+    }
+}
 ```
 
-This code (indices and GetLength method) will be mapped to an internal representation of 2D arrays as long as the option "multidimensional array support" is activated in the project properties:
-
-![visual studio option](http://www.altimesh.com/wp-content/uploads/2017/10/multidimensionalarraysupport.png)
-
-<table ><tr><td width="230px">[[Sobel filter]]</td><td width="230px" align="center">[[Home]]</td><td width="230px" align="right">[[Sobel Lock]]</td></tr></table>
+`.GetLength(rank)` works on the device. Multi-dimensional arrays are first-class — no project setting required.
