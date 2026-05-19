@@ -55,5 +55,8 @@ The basic vocabulary: `[EntryPoint]`, `[Kernel]`, `Parallel.For`, parameter attr
 - [[LambdaReduction]] — reduction with a lambda accumulator.
 - [[SimpleMetadataDecorator]] — driving codegen with attributes.
 
+### 7. AI
+- [[Tiny-LLaMA]] — pure-C# LLaMA inference engine; same kernels on CPU and GPU, CUDA-Graphs fast path for greedy decoding.
+
 ### Shared
 - [[Utils]] — utility classes (`NaiveMatrix`, `VectorOperation`, `VectorReader`, random-float extensions).

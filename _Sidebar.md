@@ -44,4 +44,7 @@
 - [[LambdaReduction]]
 - [[SimpleMetadataDecorator]]
 
+**7. AI**
+- [[Tiny-LLaMA]]
+
 - [[Utils]]
